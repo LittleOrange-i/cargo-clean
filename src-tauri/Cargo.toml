@@ -1,0 +1,40 @@
+[package]
+name = "cargo-clean-app"
+version = "0.1.0"
+description = "Cargo 磁盘管家 —— Rust 项目 target 与 CARGO_HOME 缓存的可视化清理工具"
+authors = ["YG"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# `_lib` 后缀保证库名与 bin 名不冲突（Windows 下的已知问题）
+name = "cargo_clean_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "3.1.1"
+rayon = "1.12.0"
+chrono = "0.4.46"
+thiserror = "2.0.24"
+dunce = "1.0.5"
+toml = "1.2.3"
+
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
+
+[dev-dependencies]
+tempfile = "3.27.0"
